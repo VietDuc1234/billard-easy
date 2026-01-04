@@ -1,11 +1,35 @@
 import { useState, useRef } from 'react'
-import Header from '../components/Header'
-import BilliardTable, { Result } from '../components/BilliardTable'
-import ChatBox from '../components/ChatBox'
+import Header from '@/components/Header'
+import  { BilliardTable  } from '@/components/BilliardTable'
+import ChatBox from '@/components/ChatBox'
+import { ShotCoordinates } from '@/types/analysis';
+ type Ball = { id: string; x: number; y: number }
+type Result = { 
+  coordinates: ShotCoordinates;
+}
 
 export default function Home() {
   const [filePreview, setFilePreview] = useState<string | null>(null)
-  const [result, setResult] = useState<Result | null>(null)
+  const [result, setResult] = useState<Result | null>({
+        "coordinates": {
+            "cue_ball": {
+                "x": 25.18,
+                "y": 67.86
+            },
+            "target_ball": {
+                "x": 11.11,
+                "y": 37.5
+            },
+            "aim_point": {
+                "x": 1.21,
+                "y": 100
+            },
+            "pocket": {
+                "x": 0.93,
+                "y": 98.21
+            }
+        }
+    })
   const [loading, setLoading] = useState(false)
   const fileRef = useRef<HTMLInputElement | null>(null)
 
@@ -23,7 +47,7 @@ export default function Home() {
     fd.append('image', f)
     try {
       const res = await fetch('/api/ai/coordinates', { method: 'POST', body: fd })
-      const json = await res.json()
+      const json = res.ok ? await res.json() : null;
       if (json.success) setResult(json.data as Result)
       else alert('AI returned an error')
     } catch (err) {
@@ -32,7 +56,6 @@ export default function Home() {
       setLoading(false)
     }
   }
-
   return (
     <div className="min-h-screen bg-slate-900">
       <Header />
@@ -64,15 +87,16 @@ export default function Home() {
               </div>
             ) : (
               <div className="mt-6">
-                {result ? <BilliardTable result={result} /> : filePreview && <img src={filePreview} alt="preview" className="mx-auto max-w-[980px]" />}
+               {result ? <BilliardTable coordinates={result.coordinates} /> : filePreview && <img src={filePreview} alt="preview" className="mx-auto max-w-[980px]" />}
               </div>
             )}
           </div>
 
-          {/* Chat box sits centered below table as wide pill */}
           <div className="mt-6">
             <ChatBox />
           </div>
+
+          {/* {!filePreview && !result && <ShotMock />} */}
 
           {result && (
             <pre className="mt-4 bg-slate-800 p-3 rounded text-sm text-white">{JSON.stringify(result, null, 2)}</pre>

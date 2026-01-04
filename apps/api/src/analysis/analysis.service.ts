@@ -35,7 +35,7 @@ export class AnalysisService implements OnModuleInit {
 
     // 1. Chọn Model (Sử dụng model Flash mới nhất)
     const model = this.genAI.getGenerativeModel({ 
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
     });
 
     // 2. Chuẩn bị ảnh
