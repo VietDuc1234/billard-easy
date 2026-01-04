@@ -1,34 +1,27 @@
-# --- Dependencies (Rất nặng, không commit) ---
+# --- Dependencies ---
 node_modules/
-npm-debug.log
-yarn-error.log
-bun.lockb 
-# Lưu ý: Bun khuyến khích commit bun.lockb, 
-# nhưng nếu team bạn hay bị conflict file này thì có thể bỏ comment dòng trên để ignore nó. 
-# Tuy nhiên, chuẩn bài là NÊN commit bun.lockb.
-
-# --- Build Output (File biên dịch, không commit) ---
-dist/
-build/
-*.tsbuildinfo
-
-# --- Environment Variables (CỰC KỲ QUAN TRỌNG - BẢO MẬT) ---
-# Chặn tuyệt đối các file chứa Key API, Password DB
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-# Chỉ cho phép file ví dụ này lên (nếu có)
-! .env.example
-
-# --- IDE & OS (File rác của hệ điều hành/Code editor) ---
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-*.swp
-*.swo
+.pnp
+.pnp.js
 
 # --- Testing ---
 coverage/
+
+# --- Next.js Build Output (CÁI BẠN ĐANG BỊ LỖI LÀ DO THIẾU DÒNG NÀY) ---
+.next/
+out/
+build/
+dist/
+
+# --- Misc ---
+.DS_Store
+*.pem
+
+# --- Debug ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Local Environment Variables (Bảo mật) ---
+.env*.local
+.env
