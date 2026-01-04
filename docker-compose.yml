@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: ./apps/web
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./apps/web:/usr/src/app
+    depends_on:
+      - api
+
+  api:
+    build: ./apps/api
+    ports:
+      - '3001:3001'
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./apps/api:/usr/src/app
